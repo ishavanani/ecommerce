@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        form {
+            width: 300px;
+            margin: 0 auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #518432;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="margin-top: 200px;">
+        <form method="post">
+             {% csrf_token %}
+            <h2 style="text-align: center; font-size: 28px;">Sign Up Page</h2>
+
+            <input type="text" name="name" id="name" placeholder="Your Name"><br><br>
+            <input type="email" name="email" id="email" placeholder="Your Email"><br><br>
+            <input type="password" name="password" id="password" placeholder="Password"><br><br>
+
+            <button type="submit" name="submit" id="submit">Sign Up</button><br><br>
+        </form>
+
+        <div class="login-link">
+           <p>Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+        </div>
+    </div>
+</body>
+
+</html>

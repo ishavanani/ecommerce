@@ -1,0 +1,157 @@
+{% load static %}
+{% include 'navbar.html' %}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1>Add Sub Category</h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item active">Validation</li>
+          </ol>
+        </div>
+      </div>
+    </div><!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <!-- left column -->
+        <div class="col-md-12">
+          <!-- jquery validation -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">Add Sub Categories</small></h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form id="quickForm" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="category">Select Category</label>
+                <select name="category" class="form-control" id="category" required>
+                  <option value="">-- Select Category --</option>
+                  {% for cat in categories %}
+                  <option value="{{ cat.id }}" {% if data.category.id|add:'0' == cat.id %}selected{% endif %}>{{ cat.category }}</option></option>
+                  {% endfor %}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="subcategory_name">Subcategory Name</label>
+                <input type="text" name="subcategory_name" class="form-control" id="subcategory_name"
+                  value="{{ data.subcategory_name }}" required>
+              </div>
+
+              <div class="form-group">
+                <label for="image">Upload Image</label>
+                {% if data.image %}
+                <br>
+                <img src="{{ data.image.url }}" width="80">
+                <br><br>
+                {% endif %}
+                <input type="file" name="image" class="form-control" id="image" accept="image/*">
+              </div>
+
+              <button type="submit" class="btn btn-primary">Update</button>
+            </form>
+
+          </div>
+          <!-- /.card -->
+        </div>
+        <!--/.col (left) -->
+        <!-- right column -->
+        <div class="col-md-6">
+
+        </div>
+        <!--/.col (right) -->
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+<footer class="main-footer">
+  <div class="float-right d-none d-sm-block">
+    <b>Version</b> 3.0.4
+  </div>
+  <strong>Copyright &copy; 2014-2019 <a href="{% static 'http://adminlte.io' %}">AdminLTE.io</a>.</strong> All rights
+  reserved.
+</footer>
+
+<!-- Control Sidebar -->
+<aside class="control-sidebar control-sidebar-dark">
+  <!-- Control sidebar content goes here -->
+</aside>
+<!-- /.control-sidebar -->
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery -->
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<!-- jquery-validation -->
+<script src="{% static 'plugins/jquery-validation/jquery.validate.min.js' %}"></script>
+<script src="{% static 'plugins/jquery-validation/additional-methods.min.js' %}"></script>
+<!-- AdminLTE App -->
+<script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+<!-- AdminLTE for demo purposes -->
+<script src="{% static 'dist/js/demo.js' %}"></script>
+
+<script type="text/javascript">
+  $(document).ready(function () {
+    $('#quickForm').validate({
+      rules: {
+        category: {
+          required: true
+        },
+        subcategory_name: {
+          required: true,
+          minlength: 2
+        },
+        image: {
+          required: {{ data.image|yesno:"false,true" }},
+          extension: "jpg|jpeg|png|gif|webp"
+        }
+      },
+      messages: {
+        category: {
+          required: "Please select a category"
+        },
+        subcategory_name: {
+          required: "Please enter subcategory name",
+          minlength: "Subcategory must be 2 characters long"
+        },
+        image: {
+          required: "Please upload an image",
+          extension: "Only image files are allowed"
+        }
+      },
+      errorElement: 'span',
+      errorPlacement: function (error, element) {
+        error.addClass('invalid-feedback');
+        element.closest('.form-group').append(error);
+      },
+      highlight: function (element) {
+        $(element).addClass('is-invalid');
+      },
+      unhighlight: function (element) {
+        $(element).removeClass('is-invalid');
+      }
+    });
+  });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+{% include 'header.html' %}
+{% load static %}
+
+<!-- ##### Breadcrumb Area Start ##### -->
+<div class="breadcrumb-area">
+    <!-- Top Breadcrumb Area -->
+    <div class="top-breadcrumb-area bg-img bg-overlay d-flex align-items-center justify-content-center"
+        style="background-image: url({% static 'img/bg-img/24.jpg' %});">
+        <h2>Cart</h2>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#"><i class="fa fa-home"></i> Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cart</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ##### Breadcrumb Area End ##### -->
+
+<!-- ##### Cart Area Start ##### -->
+<div class="cart-area section-padding-0-100 clearfix">
+  <div class="container">
+
+    {% if not is_empty %}
+      <div class="row">
+        <div style="border: 1px solid #c9c9c9;" class="col-12 col-lg-8">
+          <div class="cart-table clearfix">
+            <table class="table table-responsive">
+              <thead>
+                <tr>
+                  <th>Products</th>
+                  <th style="text-align: center;">Quantity</th>
+                  <th>Price</th>
+                  <th>TOTAL</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in cart_items %}
+                <form method="POST" action="{% url 'update_cart' item.product.id %}">
+                  {% csrf_token %}
+                  <tr>
+                    <td class="cart_product_img">
+                      <a href="#"><img src="{{ item.product.image.url }}" alt="Product"></a>
+                      <h5>{{ item.product.pname }}</h5>
+                    </td>
+                    <td class="qty">
+                      <div style="border: 1px solid #E8E8E8; padding: 5px 0;">
+                        <button style="border: none; background-color: white; padding: 0 6px;" type="submit" name="action" value="decrease">-</button>
+                        <input style="width: 49px; border: none; text-align: center;" type="number" name="quantity" value="{{ item.quantity }}" min="1" readonly>
+                        <button style="border: none; background-color: white; padding: 0 6px;" type="submit" name="action" value="increase">+</button>
+                      </div>
+                    </td>
+                    <td class="price">₹{{ item.product.pprice }}</td>
+                    <td class="total_price">₹{{ item.subtotal }}</td>
+                    <td class="action">
+                      <a href="{% url 'remove_from_cart' item.product.id %}">
+                        <i style="border: 1px solid #494A4A; border-radius: 50%; color: #494A4A; font-size: 14px;" class="icon_close"></i>
+                      </a>
+                    </td>
+                  </tr>
+                </form>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="cart-totals-area mt-70">
+            <h5 class="title--">Cart Total</h5>
+            <div class="total d-flex justify-content-between">
+              <h5>Total</h5>
+              <h5>₹{{ total }}</h5>
+            </div>
+            <div class="checkout-btn">
+              <a href="#" class="btn alazea-btn w-100">PROCEED TO CHECKOUT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    {% else %}
+      <!-- Empty state -->
+      <div class="row">
+        <div class="col-12">
+          <div style="text-align:center; padding: 60px 15px;">
+            <h3 style="margin-bottom:10px;">Your cart is empty</h3>
+            <p style="margin-bottom:20px; color:#666;">Add items to get started.</p>
+            <a href="{% url 'index' %}" class="btn alazea-btn">START SHOPPING</a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+<!-- ##### Cart Area End ##### -->
+
+{% include 'footer.html' %}
+</body>
+
+</html>
